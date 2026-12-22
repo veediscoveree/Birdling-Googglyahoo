@@ -388,6 +388,16 @@ Small songbirds keep the cleaner sparrow style. Real photos / Audubon plates wer
 
 ## Changelog
 
+**2026-12-22 — Quiet Shapes v3.1, from Jared's review of the first nine.** Liked: cardinal, mallard,
+hummingbird, warbler, barred owl (several better on cream). Disliked: heron, crow legs/colours, eagle
+("too cartoony"); sparrow "just ok". New rules:
+- Ink line + soft shading now on BOTH versions, not just the plate.
+- The disc should MEAN something (sun, moon, dawn, wheat field), or be cream if the bird looks best on cream.
+- Waterlines for water birds (mallard is the model).
+- Large birds: small head, matte eye (no sparkle) under a brow, ragged feather edges, feathered
+  thighs, gripping feet. No stick legs.
+Heron, crow, eagle redrawn; sparrow refined. Awaiting Jared's verdict on those four.
+
 **2026-12-22 — ART DIRECTION DECIDED: Quiet Shapes + Field Plate (v3.0).** Supersedes the
 "naturalistic illustration" technique and every earlier avatar style rule that conflicts.
 - Jared chose A + B together with C's bold colours: "classy, elegant, true to the birds", memorable,

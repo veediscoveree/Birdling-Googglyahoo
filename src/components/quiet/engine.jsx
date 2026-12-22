@@ -4,32 +4,32 @@
 //   <FieldPlate> – unlocked in the Aviary: same shapes, ink line + soft wash on ivory paper
 //
 // Layer: [path, colour, opts]. opts: c = clip to body · s = stroke width (line, not fill)
-//   o = opacity · k = ink outline on the plate · q = quiet only · p = plate only · dash
+//   o = opacity · k = ink outline · q = colour version only · r = cream plate only
 import { useId } from 'react'
 
 const INK = '#2c2a28'
 
-function Eye({ x, y, r = 4, iris, ring }) {
+function Eye({ x, y, r = 4, iris, ring, matte }) {
   return (
     <g>
       {ring && <circle cx={x} cy={y} r={r + 1} fill={ring}/>}
       {iris && <circle cx={x} cy={y} r={r} fill={iris}/>}
       <circle cx={x} cy={y} r={iris ? r * 0.58 : r} fill="#08090d"/>
-      <circle cx={x - r * 0.3} cy={y - r * 0.34} r={r * 0.27} fill="#fff"/>
+      {!matte && <circle cx={x - r * 0.3} cy={y - r * 0.34} r={r * 0.27} fill="#fff"/>}
     </g>
   )
 }
 
 function Layers({ list = [], clip, plate }) {
   return list.map(([d, f, o = {}], i) => {
-    if ((o.q && plate) || (o.p && !plate)) return null
+    if ((o.q && plate) || (o.r && !plate)) return null
     const common = { d, opacity: o.o, clipPath: o.c ? `url(#${clip})` : undefined }
     return (
       <g key={i}>
         {o.s
           ? <path {...common} fill="none" stroke={f} strokeWidth={o.s} strokeDasharray={o.dash} strokeLinecap="round" strokeLinejoin="round"/>
           : <path {...common} fill={f}/>}
-        {plate && o.k && <path d={d} fill="none" stroke={INK} strokeWidth="0.9" strokeLinejoin="round"/>}
+        {o.k && <path d={d} fill="none" stroke={INK} strokeWidth="0.9" strokeLinejoin="round"/>}
       </g>
     )
   })
@@ -48,7 +48,7 @@ function Bird({ art, plate, uid }) {
       <Layers list={art.behind} clip={clip} plate={plate}/>
       <path d={art.body[0]} fill={art.body[1]}/>
       <Layers list={art.marks} clip={clip} plate={plate}/>
-      {plate && <path d={art.body[0]} fill={`url(#${wash})`} stroke={INK} strokeWidth="1.1" strokeLinejoin="round"/>}
+      <path d={art.body[0]} fill={`url(#${wash})`} stroke={INK} strokeWidth="1.1" strokeLinejoin="round"/>
       <Layers list={art.front} clip={clip} plate={plate}/>
       {(art.eyes || []).map((e, i) => <Eye key={i} {...e}/>)}
     </g>
