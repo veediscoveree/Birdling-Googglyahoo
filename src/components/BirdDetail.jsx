@@ -4,6 +4,8 @@
 import { useState } from 'react'
 import { BirdAvatar } from './BirdAvatars'
 import BirdPhotos from './BirdPhotos'
+import { FieldPlate } from './quiet/engine'
+import { QUIET_ART } from './quiet/art'
 import BirdAudio from './BirdAudio'
 import { getRarityLabel, getSizeLabel } from '../data/birds'
 
@@ -141,6 +143,12 @@ export default function BirdDetail({ bird, captured, onBack }) {
           {/* ── Photos tab ───────────────────────────────────────────────── */}
           {tab === 'photos' && captured && (
             <div className="animate-fadeIn">
+              {QUIET_ART[bird.id] && (
+                <div style={{ textAlign: 'center', margin: '4px 0 18px' }}>
+                  <FieldPlate art={QUIET_ART[bird.id]} name={bird.commonName} latin={bird.scientificName}
+                    style={{ width: 'min(100%, 300px)', boxShadow: '0 8px 28px rgba(0,0,0,0.45)', borderRadius: 4 }}/>
+                </div>
+              )}
               <BirdPhotos bird={bird}/>
             </div>
           )}

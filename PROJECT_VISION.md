@@ -388,6 +388,20 @@ Small songbirds keep the cleaner sparrow style. Real photos / Audubon plates wer
 
 ## Changelog
 
+**2026-12-22 — ART DIRECTION DECIDED: Quiet Shapes + Field Plate (v3.0).** Supersedes the
+"naturalistic illustration" technique and every earlier avatar style rule that conflicts.
+- Jared chose A + B together with C's bold colours: "classy, elegant, true to the birds", memorable,
+  "the disk in a choice color to pop the bird".
+- Each bird is drawn ONCE as data in `src/components/quiet/art.js`; `quiet/engine.jsx` renders it as
+  `QuietBird` (in play: bold ground + contrasting disc) and `FieldPlate` (unlocked on the captured
+  bird's Photos tab: ink line on ivory, common + Latin name).
+- Rules: true silhouette first; few flat shapes; one signature field mark drawn crisply (e.g. the
+  warbler's white "pocket square"); disc colour chosen to contrast with the bird; no scenery beyond a
+  perch or waterline; one pose, a second only if iconic.
+- Done (9): Black-throated Blue Warbler, Ruby-throated Hummingbird, Bald Eagle, Northern Cardinal,
+  Song Sparrow, Mallard, Great Blue Heron, Barred Owl, American Crow. Remaining: 91.
+- Review at `?gallery=1&quiet=1`. An entry in `QUIET_ART` overrides the older avatars.
+
 **2026-12-22 — Art direction reopened; three style options drawn.** Jared: the naturalistic avatars
 "do not hit the mark"; prefers a simpler stylised look, more elegant, like the original Ruby-throated
 Hummingbird and Black-throated Blue Warbler. This SUSPENDS the "naturalistic illustration" technique

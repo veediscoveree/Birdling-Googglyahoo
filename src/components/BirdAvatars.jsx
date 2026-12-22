@@ -4,6 +4,8 @@
 // All avatars are pure SVG — no external images required.
 
 import { useState, useEffect, useRef, Component } from 'react'
+import { QuietBird } from './quiet/engine'
+import { QUIET_ART } from './quiet/art'
 
 // ── ErrorBoundary — catches runtime render errors in individual avatar SVGs ───
 class AvatarErrorBoundary extends Component {
@@ -3777,15 +3779,18 @@ const NEW_AVATARS = {}
 for (const mod of Object.values(import.meta.glob('./avatars/*.jsx', { eager: true }))) {
   if (mod.meta?.birdId && mod.default) NEW_AVATARS[mod.meta.birdId] = mod
 }
-export const AVATAR_POSES = (birdId) => NEW_AVATARS[birdId]?.meta.poses || ['default']
-export const hasNewAvatar = (birdId) => !!NEW_AVATARS[birdId]
+export const AVATAR_POSES = (birdId) => QUIET_ART[birdId] ? ['default'] : NEW_AVATARS[birdId]?.meta.poses || ['default']
+export const hasNewAvatar = (birdId) => !!(QUIET_ART[birdId] || NEW_AVATARS[birdId])
 
 // pose: name or index; omitted → a random pose chosen once per mount, so the bird
 // looks different each time you meet it. scene=false drops the habitat backdrop
 // (used inside the binoculars view, which draws its own background).
 export function BirdAvatar({ birdId, size = 120, animated = false, style = {}, pose, scene = true, legacy = false }) {
-  const mod = legacy ? null : NEW_AVATARS[birdId]
+  // Quiet Shapes (current art direction) wins over the older per-pose avatars and the originals.
+  const quiet = legacy ? null : QUIET_ART[birdId]
+  const mod = legacy || quiet ? null : NEW_AVATARS[birdId]
   const [randomPose] = useState(() => Math.floor(Math.random() * 1000))
+  if (quiet) return <AvatarErrorBoundary birdId={birdId} size={size} style={style}><QuietBird art={quiet} name={birdId.replace(/_/g, ' ')} size={size} style={style} scene={scene}/></AvatarErrorBoundary>
   if (mod) {
     const poses = mod.meta.poses
     const p = typeof pose === 'string' ? pose : poses[(pose ?? randomPose) % poses.length]
