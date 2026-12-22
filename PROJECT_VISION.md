@@ -388,6 +388,13 @@ Small songbirds keep the cleaner sparrow style. Real photos / Audubon plates wer
 
 ## Changelog
 
+**2026-12-22 — Art direction reopened; three style options drawn.** Jared: the naturalistic avatars
+"do not hit the mark"; prefers a simpler stylised look, more elegant, like the original Ruby-throated
+Hummingbird and Black-throated Blue Warbler. This SUSPENDS the "naturalistic illustration" technique
+decision. Exemplars (warbler, hummingbird, eagle) in `design/style-options/styles.png` (source
+`styles.mjs`): A Quiet Shapes (recommended), B Field Plate, C Modern Print. **Do not redraw any more
+birds until Jared picks.** Live art unchanged.
+
 **2026-11-22 (f) — 100 species; batch 1 redraw done.** All 27 approved new species added (data +
 3–5-pose habitat avatars each) in `src/data/birds-new/` and `src/components/avatars/`. Batch-1 redraw
 (8 worst): Cooper's, Sharp-shinned, Red-tailed, Kestrel, Osprey, Turkey Vulture, Barn Swallow, Great
