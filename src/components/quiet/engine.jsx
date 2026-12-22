@@ -5,6 +5,7 @@
 //
 // Layer: [path, colour, opts]. opts: c = clip to body · s = stroke width (line, not fill)
 //   o = opacity · k = ink outline · q = colour version only · r = cream plate only
+//   w = world (perch, trunk, ground, water): hidden in the binoculars, where the lens has its own scene
 import { useId } from 'react'
 
 const INK = '#2c2a28'
@@ -20,8 +21,9 @@ function Eye({ x, y, r = 4, iris, ring, matte }) {
   )
 }
 
-function Layers({ list = [], clip, plate }) {
+function Layers({ list = [], clip, plate, scene = true }) {
   return list.map(([d, f, o = {}], i) => {
+    if (o.w && !scene) return null
     if ((o.q && plate) || (o.r && !plate)) return null
     const common = { d, opacity: o.o, clipPath: o.c ? `url(#${clip})` : undefined }
     return (
@@ -35,7 +37,7 @@ function Layers({ list = [], clip, plate }) {
   })
 }
 
-function Bird({ art, plate, uid }) {
+function Bird({ art, plate, uid, scene = true }) {
   const clip = `c${uid}`, wash = `w${uid}`
   return (
     <g transform={art.flip ? 'translate(240,0) scale(-1,1)' : undefined}>
@@ -45,11 +47,11 @@ function Bird({ art, plate, uid }) {
           <stop offset="0" stopColor="#fff" stopOpacity="0.2"/><stop offset="0.5" stopColor="#fff" stopOpacity="0"/><stop offset="1" stopColor="#000" stopOpacity="0.16"/>
         </linearGradient>
       </defs>
-      <Layers list={art.behind} clip={clip} plate={plate}/>
+      <Layers list={art.behind} clip={clip} plate={plate} scene={scene}/>
       <path d={art.body[0]} fill={art.body[1]}/>
-      <Layers list={art.marks} clip={clip} plate={plate}/>
+      <Layers list={art.marks} clip={clip} plate={plate} scene={scene}/>
       <path d={art.body[0]} fill={`url(#${wash})`} stroke={INK} strokeWidth="1.1" strokeLinejoin="round"/>
-      <Layers list={art.front} clip={clip} plate={plate}/>
+      <Layers list={art.front} clip={clip} plate={plate} scene={scene}/>
       {(art.eyes || []).map((e, i) => <Eye key={i} {...e}/>)}
     </g>
   )
@@ -64,7 +66,7 @@ export function QuietBird({ art, name, size = 120, style, scene = true }) {
     <svg viewBox="0 0 240 260" width={size} height={size} style={style} aria-label={name}>
       {scene && <><rect width="240" height="260" rx="20" fill={art.ground}/><circle cx="120" cy="126" r="98" fill={art.disc}/></>}
       {scene && <Layers list={art.scene}/>}
-      <Bird art={art} uid={uid}/>
+      <Bird art={art} uid={uid} scene={scene}/>
     </svg>
   )
 }

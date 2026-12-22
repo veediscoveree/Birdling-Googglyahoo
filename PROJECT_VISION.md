@@ -388,6 +388,13 @@ Small songbirds keep the cleaner sparrow style. Real photos / Audubon plates wer
 
 ## Changelog
 
+**2026-12-22 — Quiet Shapes v3.3: four redraws from Jared's review of batch 2.** Dove "is good".
+Goldfinch: bill shrunk to a small cone, crude flower replaced by a fine thistle. Red-tailed Hawk:
+slimmer, small softly hooked bill (it read as another species). Downy: new pose, clinging seen from
+behind, white back showing. Canada Goose: slimmer neck, short bill, fuller body. Lessons: check bill
+size and body weight against the real species first; props (flowers, ground) need the same finesse as
+the bird; commit to one clear, natural stance. Layers tagged `w` (perch/ground/water) hide in the lens.
+
 **2026-12-22 — Quiet Shapes batch 2 (v3.2): 17 of 100 done.** Added American Robin, Blue Jay,
 Black-capped Chickadee, American Goldfinch, Downy Woodpecker, Mourning Dove, Red-tailed Hawk, Canada
 Goose. Jared said "Go" after v3.1. **Amends the v3.1 disc rule:** do NOT overdo cream discs or the
