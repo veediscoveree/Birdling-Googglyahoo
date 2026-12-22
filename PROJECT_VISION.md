@@ -388,6 +388,13 @@ Small songbirds keep the cleaner sparrow style. Real photos / Audubon plates wer
 
 ## Changelog
 
+**2026-12-22 — Quiet Shapes batch 2 (v3.2): 17 of 100 done.** Added American Robin, Blue Jay,
+Black-capped Chickadee, American Goldfinch, Downy Woodpecker, Mourning Dove, Red-tailed Hawk, Canada
+Goose. Jared said "Go" after v3.1. **Amends the v3.1 disc rule:** do NOT overdo cream discs or the
+sun/moon metaphor, "both will get tired". Default is a fresh colour that contrasts with the bird;
+cream or sun/moon only occasionally. Vary posture, facing (`flip`), and perch from bird to bird.
+Review one batch at `?gallery=1&quiet=1&ids=a,b,c`.
+
 **2026-12-22 — Quiet Shapes v3.1, from Jared's review of the first nine.** Liked: cardinal, mallard,
 hummingbird, warbler, barred owl (several better on cream). Disliked: heron, crow legs/colours, eagle
 ("too cartoony"); sparrow "just ok". New rules:

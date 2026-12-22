@@ -38,7 +38,7 @@ function Layers({ list = [], clip, plate }) {
 function Bird({ art, plate, uid }) {
   const clip = `c${uid}`, wash = `w${uid}`
   return (
-    <g>
+    <g transform={art.flip ? 'translate(240,0) scale(-1,1)' : undefined}>
       <defs>
         <clipPath id={clip}><path d={art.body[0]}/></clipPath>
         <linearGradient id={wash} x1="0" y1="0" x2="1" y2="1">
@@ -55,6 +55,7 @@ function Bird({ art, plate, uid }) {
   )
 }
 
+// art.flip: draw facing left, show facing right
 const useUid = () => useId().replace(/[^a-zA-Z0-9]/g, '')
 
 export function QuietBird({ art, name, size = 120, style, scene = true }) {

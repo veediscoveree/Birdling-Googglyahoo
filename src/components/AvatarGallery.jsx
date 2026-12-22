@@ -9,7 +9,7 @@ export default function AvatarGallery({ onClose }) {
   const params = new URLSearchParams(window.location.search)
   const ids = params.get('ids')?.split(',')
   const quietOnly = params.has('quiet')              // ?quiet=1 → only birds in the Quiet Shapes style, with plates
-  const list = quietOnly ? BIRDS.filter(b => QUIET_ART[b.id]) : ids ? BIRDS.filter(b => ids.includes(b.id)) : BIRDS
+  const list = quietOnly ? BIRDS.filter(b => QUIET_ART[b.id] && (!ids || ids.includes(b.id))) : ids ? BIRDS.filter(b => ids.includes(b.id)) : BIRDS
   const tile = +(params.get('size') || 124)        // ?size=260 for close review
   const both = params.has('both')                   // ?both=1 also shows scene=false
   const legacy = params.has('legacy')   // ?legacy=1 shows the old drawings for before/after

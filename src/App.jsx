@@ -344,7 +344,7 @@ export default function App() {
         color: devMode ? 'rgba(245,166,35,0.9)' : 'rgba(61,220,127,0.55)',
         letterSpacing: 0.5, pointerEvents: 'auto', cursor: 'pointer',
         padding: '4px 6px',
-      }}>{devMode ? 'v3.1-dev ●' : 'v3.1'}</div>
+      }}>{devMode ? 'v3.2-dev ●' : 'v3.2'}</div>
 
       {showGallery && <AvatarGallery onClose={() => setShowGallery(false)}/>}
       {devMode && (
